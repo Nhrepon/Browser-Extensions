@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "KW Sidebar – Keyword Details for Search Results",
+  "version": "1.2.0",
+  "description": "Keyword ideas, trend, ranking possibility, difficulty, SERP features and domain authority on the right side of search result pages.",
+  "author": "Nur Hossain Repon",
+  "homepage_url": "http://nhrepon.com/",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://suggestqueries.google.com/*",
+    "https://trends.google.com/*",
+    "https://openpagerank.keywordseverywhere.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.com.bd/search*",
+        "https://www.google.co.uk/search*",
+        "https://www.google.co.in/search*",
+        "https://www.google.ca/search*",
+        "https://www.google.com.au/search*",
+        "https://www.bing.com/search*",
+        "https://duckduckgo.com/*",
+        "https://search.yahoo.com/search*"
+      ],
+      "js": ["extension.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
